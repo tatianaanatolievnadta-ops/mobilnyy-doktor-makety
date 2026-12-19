@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мобильныйдоктор.рф — перевозка лежачих больных</title>
+  <style>
+    :root {
+      --bg:#f4f8fb; --ink:#132433; --muted:#5b6d7c; --line:#d5e1ea;
+      --blue:#1d6fa5; --card:#fff; --soft:#e7f2f8;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); }
+    a { color:inherit; }
+    .wrap { width:min(1120px, calc(100% - 32px)); margin:0 auto; }
+    header {
+      position:sticky; top:0; z-index:20; background:rgba(244,248,251,.92);
+      border-bottom:1px solid var(--line); backdrop-filter:blur(10px);
+    }
+    .bar { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+    .logo { height:44px; }
+    nav { display:flex; gap:16px; }
+    nav a { text-decoration:none; color:var(--muted); }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      min-height:46px; padding:0 18px; border-radius:999px; background:var(--blue);
+      color:#fff; text-decoration:none; font-weight:700; border:0;
+    }
+    .pulse { animation:pulse 1.8s ease-in-out infinite; }
+    .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:28px; align-items:center; padding:42px 0 20px; }
+    h1 { font-size:clamp(34px,5vw,56px); line-height:1.05; margin:10px 0 14px; }
+    .lead { color:var(--muted); font-size:18px; line-height:1.55; }
+    .hero-photo { position:relative; min-height:430px; border-radius:28px; overflow:hidden; }
+    .hero-photo img { width:100%; height:100%; object-fit:cover; min-height:430px; display:block; animation:ken 12s ease-in-out infinite alternate; }
+    .float {
+      position:absolute; left:16px; bottom:16px; background:#fff; padding:12px 14px;
+      border-radius:14px; box-shadow:0 10px 30px rgba(19,36,51,.12);
+      animation:bob 3.2s ease-in-out infinite;
+    }
+    .facts, .cards, .steps, .prices { display:grid; gap:12px; }
+    .facts { grid-template-columns:repeat(4,1fr); padding:10px 0 28px; }
+    .cards { grid-template-columns:repeat(3,1fr); }
+    .steps, .prices { grid-template-columns:repeat(4,1fr); }
+    .steps { grid-template-columns:repeat(3,1fr); }
+    .fact, .card, .step, .price, .extra {
+      background:var(--card); border:1px solid var(--line); border-radius:18px;
+    }
+    .fact, .step, .price, .extra { padding:18px; }
+    .card { overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
+    .card:hover { transform:translateY(-6px); box-shadow:0 16px 30px rgba(19,36,51,.1); }
+    .card img { width:100%; height:160px; object-fit:cover; display:block; }
+    .card div { padding:14px; }
+    h2 { font-size:32px; margin:0 0 16px; }
+    h3 { margin:0 0 8px; }
+    .muted { color:var(--muted); line-height:1.45; }
+    section { padding:18px 0 36px; }
+    .tag { display:inline-block; margin-top:8px; background:var(--soft); color:var(--blue); border-radius:999px; padding:5px 10px; font-weight:700; font-size:14px; }
+    .extras { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .contact { background:#132433; color:#fff; border-radius:24px; padding:28px; display:grid; grid-template-columns:1.1fr .9fr; gap:16px; }
+    .contact a { color:#fff; }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.on { opacity:1; transform:none; }
+    footer { color:var(--muted); font-size:14px; padding:18px 0 96px; }
+    .callbar { display:none; position:fixed; left:12px; right:12px; bottom:12px; }
+    .callbar a { width:100%; }
+    @keyframes pulse {
+      0%,100% { transform:scale(1); }
+      50% { transform:scale(1.04); }
+    }
+    @keyframes ken {
+      from { transform:scale(1); }
+      to { transform:scale(1.08); }
+    }
+    @keyframes bob {
+      0%,100% { transform:translateY(0); }
+      50% { transform:translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+    @media (max-width:900px) {
+      nav { display:none; }
+      .hero, .facts, .cards, .steps, .prices, .extras, .contact { grid-template-columns:1fr; }
+      .hero-photo, .hero-photo img { min-height:260px; }
+      .callbar { display:block; }
+      .bar .btn { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <img class="logo" src="img/logo.png" alt="Мобильныйдоктор.рф" />
+      <nav>
+        <a href="#uslugi">Услуги</a>
+        <a href="#ceny">Цены</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+      <a class="btn pulse" href="tel:+79043432203">Позвонить</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="reveal on">
+        <div class="muted">Таганрог · ежедневно с 8:00</div>
+        <h1>Довезём бережно. Приедем в течение часа</h1>
+        <p class="lead">Перевозка лежачих больных и маломобильных людей от кровати до кровати. Спуск, посадка и сопровождение.</p>
+        <p><a class="btn pulse" href="tel:+79043432203">+7 (904) 343-22-03</a></p>
+      </div>
+      <div class="hero-photo reveal on">
+        <img src="img/soprovozhdenie.jpg" alt="Сотрудник службы у санитарного автомобиля" />
+        <div class="float"><b>По городу</b><br />от 1 500 ₽</div>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="fact reveal"><b>От кровати до кровати</b><p class="muted">Спуск, машина, помощь на месте.</p></div>
+      <div class="fact reveal"><b>7 дней в неделю</b><p class="muted">С 8:00 до последнего заказа.</p></div>
+      <div class="fact reveal"><b>Час ожидания</b><p class="muted">Бесплатно при поездке туда и обратно.</p></div>
+      <div class="fact reveal"><b>Документы</b><p class="muted">Договор и квитанция по запросу.</p></div>
+    </div>
+
+    <section id="uslugi">
+      <h2 class="reveal">Услуги</h2>
+      <div class="cards">
+        <article class="card reveal"><img src="img/spusk.jpg" alt="Санитарный автомобиль" /><div><h3>Госпитализация и выписка</h3><p class="muted">Из дома в больницу и обратно.</p><span class="tag">от 2 500 ₽</span></div></article>
+        <article class="card reveal"><img src="img/mrt.jpg" alt="Кабинет МРТ" /><div><h3>МРТ, КТ, рентген</h3><p class="muted">На обследование и домой.</p><span class="tag">от 3 500 ₽</span></div></article>
+        <article class="card reveal"><img src="img/progulochnaya.jpg" alt="Автомобиль с аппарелью" /><div><h3>Коляска</h3><p class="muted">Для маломобильных людей.</p><span class="tag">от 2 500 ₽</span></div></article>
+        <article class="card reveal"><img src="img/vypiska.png" alt="Перевозка на носилках" /><div><h3>Межгород</h3><p class="muted">Область и Ростов-на-Дону.</p><span class="tag">от 3 000 ₽</span></div></article>
+        <article class="card reveal"><img src="img/poezd.jpg" alt="Посадка пассажира" /><div><h3>Поезд и самолёт</h3><p class="muted">Посадка с сопровождением.</p><span class="tag">от 6 000 ₽</span></div></article>
+        <article class="card reveal"><img src="img/soprovozhdenie.jpg" alt="Сопровождение" /><div><h3>Пансионат и прогулка</h3><p class="muted">Переезд и поездки по делам.</p><span class="tag">по запросу</span></div></article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="reveal">Как заказать</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>1. Звонок</h3><p class="muted">Адрес, этаж, состояние пациента.</p></div>
+        <div class="step reveal"><h3>2. Цена</h3><p class="muted">Диспетчер называет стоимость.</p></div>
+        <div class="step reveal"><h3>3. Выезд</h3><p class="muted">Бригада забирает и довозит.</p></div>
+      </div>
+    </section>
+
+    <section id="ceny">
+      <h2 class="reveal">Тарифы</h2>
+      <div class="prices">
+        <div class="price reveal"><span class="muted">Таганрог</span><h3>от 1 500 ₽</h3></div>
+        <div class="price reveal"><span class="muted">Неклиновский район</span><h3>от 3 000 ₽</h3></div>
+        <div class="price reveal"><span class="muted">Матвеево-Курганский район</span><h3>от 5 000 ₽</h3></div>
+        <div class="price reveal"><span class="muted">Ростов-на-Дону</span><h3>от 6 000 ₽</h3></div>
+      </div>
+      <p class="muted">За городом от 40 ₽/км. Итог зависит от этажа и маршрута.</p>
+    </section>
+
+    <section>
+      <h2 class="reveal">Ещё можно заказать</h2>
+      <div class="extras">
+        <div class="extra reveal"><h3>Кислородный концентратор</h3><p class="muted">10 л/мин, 1 300 ₽ в сутки, минимум 3 суток.</p></div>
+        <div class="extra reveal"><h3>ЭКГ на дому</h3><p class="muted">Заявка по тому же телефону.</p></div>
+      </div>
+    </section>
+
+    <section id="kontakty">
+      <div class="contact reveal">
+        <div>
+          <h2>Таганрог, ул. Фрунзе, 72</h2>
+          <p>Николаевка, Неклиновский и Матвеево-Курганский районы, до 200 км.</p>
+        </div>
+        <div>
+          <p><a href="tel:+79043432203"><b>+7 (904) 343-22-03</b></a></p>
+          <p><a href="mailto:mobdok-as@mail.ru">mobdok-as@mail.ru</a></p>
+          <p>Медицинскую помощь не оказываем. Если нужен врач, скажите при заказе.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Имеются противопоказания. Необходима консультация специалиста.</footer>
+  <div class="callbar"><a class="btn pulse" href="tel:+79043432203">Позвонить +7 (904) 343-22-03</a></div>
+
+  <script>
+    const items = document.querySelectorAll(".reveal");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("on");
+      });
+    }, { threshold: 0.16 });
+    items.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>
