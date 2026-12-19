@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мобильный доктор — бережная перевозка в Таганроге</title>
+  <meta name="description" content="Служба транспортировки лежачих больных и инвалидов в Таганроге. Бережная перевозка по городу и области. Телефон 8 904 343-22-03." />
+  <style>
+    :root {
+      --bg: #f3eee6;
+      --paper: #fffdf9;
+      --ink: #1b2430;
+      --muted: #5c6670;
+      --line: #e4d9cc;
+      --red: #d3121c;
+      --red-dark: #b10e16;
+      --navy: #16375f;
+      --navy-soft: #e8eef6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1140px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(243,238,230,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .bar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo { height: 58px; width: auto; }
+    .brand strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.1;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    nav { display: flex; gap: 20px; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 36px;
+      align-items: center;
+      padding: 46px 0 28px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--navy);
+      font-weight: 700;
+      letter-spacing: .03em;
+    }
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--red);
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5.2vw, 58px);
+      line-height: 1.05;
+      margin: 14px 0 16px;
+      font-weight: 700;
+    }
+    .lead { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 540px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .phone-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .hero-photo {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      min-height: 520px;
+      background: #ddd4c8;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 520px; }
+    .care-card {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      background: rgba(255,253,249,.94);
+      border-radius: 22px;
+      padding: 16px 18px;
+    }
+    .care-card b { display: block; margin-bottom: 4px; }
+    .ribbon {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 8px 0 42px;
+    }
+    .ribbon div, .who div, .service, .price, .extra, .step {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+    .ribbon div, .price, .extra, .step { padding: 18px; }
+    .ribbon b, .step h3, .extra h3 { display: block; margin: 0 0 6px; }
+    .muted { color: var(--muted); line-height: 1.5; }
+    section { padding: 8px 0 46px; scroll-margin-top: 96px; }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+      margin: 0 0 8px;
+    }
+    .section-lead { margin: 0 0 18px; max-width: 640px; }
+    .who {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .who div { padding: 16px 18px; }
+    .care-line {
+      margin-top: 14px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-radius: 22px;
+      padding: 16px 18px;
+      font-weight: 700;
+    }
+    .services { display: grid; gap: 10px; }
+    .service {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 10px;
+    }
+    .service img {
+      width: 92px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+    .service h3 { margin: 0 0 4px; font-size: 20px; }
+    .service p { margin: 0; }
+    .tag {
+      background: #fdecee;
+      color: var(--red-dark);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr .85fr;
+      gap: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    .steps, .prices, .extras { display: grid; gap: 12px; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .prices { grid-template-columns: repeat(4, 1fr); }
+    .extras { grid-template-columns: 1fr 1fr; }
+    .price b { display: block; font-size: 28px; margin-top: 8px; font-family: Georgia, "Times New Roman", serif; }
+    .contact {
+      display: grid;
+      grid-template-columns: 1.15fr .75fr .4fr;
+      gap: 18px;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 32px;
+      padding: 30px;
+    }
+    .contact h2 { color: #fff; }
+    .contact a { color: #fff; }
+    .contact .muted { color: #d5deea; }
+    .qr {
+      width: 132px;
+      height: 132px;
+      background: #fff;
+      border-radius: 18px;
+      padding: 8px;
+      justify-self: end;
+    }
+    footer { padding: 8px 0 100px; color: var(--muted); font-size: 14px; }
+    .callbar {
+      display: none;
+      position: fixed;
+      left: 12px; right: 12px; bottom: 12px;
+      z-index: 30;
+    }
+    .callbar a { width: 100%; }
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero, .ribbon, .who, .steps, .prices, .extras, .gallery, .contact { grid-template-columns: 1fr; }
+      .hero-photo, .hero-photo img { min-height: 280px; }
+      .service { grid-template-columns: 76px 1fr; }
+      .service img { width: 76px; height: 76px; }
+      .tag { grid-column: 2; justify-self: start; }
+      .gallery img { height: 220px; }
+      .qr { justify-self: start; }
+      .callbar { display: block; }
+      .bar .btn { display: none; }
+      .brand small { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <img class="logo" src="img/logo-mark.png" alt="Мобильный доктор" />
+        <span>
+          <strong>Мобильный доктор</strong>
+          <small>служба перевозки лежачих больных</small>
+        </span>
+      </a>
+      <nav>
+        <a href="#uslugi">Услуги</a>
+        <a href="#mashiny">Машины</a>
+        <a href="#ceny">Цены</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+      <a class="btn" href="tel:+79043432203">Позвонить</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="kicker">Таганрог · ежедневно с 8:00</div>
+        <h1>Бережно довезём от кровати до кровати</h1>
+        <p class="lead">Служба транспортировки лежачих больных и инвалидов. Помогаем спуститься, даём носилки и спокойно довозим по городу и области. По Таганрогу приезжаем в течение часа.</p>
+        <div class="actions">
+          <a class="btn" href="tel:+79043432203">8 904 343-22-03</a>
+          <a class="btn ghost" href="#ceny">Сначала посмотреть цены</a>
+        </div>
+        <p class="phone-note">Диспетчер сразу скажет стоимость. Можно назвать этаж, лифт и куда нужно ехать.</p>
+      </div>
+      <div class="hero-photo">
+        <img src="img/car-mezhgorod2.jpg" alt="Фирменный автомобиль Мобильный доктор" />
+        <div class="care-card">
+          <b>Носилки и помощь при перемещении</b>
+          <span class="muted">Забираем дома или в больнице и довозим до места.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ribbon">
+      <div><b>Свои машины</b><span class="muted">Фирменный транспорт службы для лежачих пациентов и колясок.</span></div>
+      <div><b>Час ожидания</b><span class="muted">Бесплатно, если поездка туда и обратно.</span></div>
+      <div><b>До 200 км</b><span class="muted">Таганрог, районы области и Ростов-на-Дону.</span></div>
+      <div><b>Документы</b><span class="muted">Договор и квитанция по запросу.</span></div>
+    </div>
+
+    <section>
+      <h2>Кого перевозим</h2>
+      <p class="muted section-lead">Если человеку трудно ехать обычным транспортом, мы заберём его бережно и довезём туда, куда нужно.</p>
+      <div class="who">
+        <div>Лежачих больных</div>
+        <div>Маломобильных пациентов</div>
+        <div>Людей после операций и травм</div>
+        <div>Пациентов на обследование и лечение</div>
+        <div>Из дома в больницу и обратно</div>
+        <div>Между медицинскими учреждениями</div>
+      </div>
+      <div class="care-line">Носилки и помощь при перемещении пациента</div>
+    </section>
+
+    <section id="uslugi">
+      <h2>Услуги и цены</h2>
+      <p class="muted section-lead">Короткий список, чтобы сразу понять, какая поездка нужна.</p>
+      <div class="services">
+        <article class="service">
+          <img src="img/spusk.jpg" alt="Каталка у санитарного автомобиля" />
+          <div>
+            <h3>Госпитализация и выписка</h3>
+            <p class="muted">Из дома в больницу и обратно после стационара.</p>
+          </div>
+          <span class="tag">от 2 500 ₽</span>
+        </article>
+        <article class="service">
+          <img src="img/car-odna.jpg" alt="Салон санитарного автомобиля" />
+          <div>
+            <h3>МРТ, КТ, рентген, УЗИ</h3>
+            <p class="muted">Довезём на обследование и вернём домой.</p>
+          </div>
+          <span class="tag">от 3 500 ₽</span>
+        </article>
+        <article class="service">
+          <img src="img/car-invalid.jpg" alt="Погрузка коляски в автомобиль службы" />
+          <div>
+            <h3>Коляска и маломобильные</h3>
+            <p class="muted">Перевозка людей на коляске и пожилых пассажиров.</p>
+          </div>
+          <span class="tag">от 2 500 ₽</span>
+        </article>
+        <article class="service">
+          <img src="img/car-tuda.jpg" alt="Фирменный фургон службы" />
+          <div>
+            <h3>Межгород</h3>
+            <p class="muted">Ростов-на-Дону и районы области, до 200 км.</p>
+          </div>
+          <span class="tag">от 3 000 ₽</span>
+        </article>
+        <article class="service">
+          <img src="img/soprovozhdenie.jpg" alt="Сотрудник службы у автомобиля" />
+          <div>
+            <h3>Поезд, самолёт, пансионат</h3>
+            <p class="muted">Посадка, переезд и поездки по делам.</p>
+          </div>
+          <span class="tag">от 6 000 ₽</span>
+        </article>
+        <article class="service">
+          <img src="img/car-oborud.jpg" alt="Оборудование в салоне автомобиля" />
+          <div>
+            <h3>Сопровождение</h3>
+            <p class="muted">Помощь в лечебном центре и поездка туда и обратно.</p>
+          </div>
+          <span class="tag">по запросу</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="mashiny">
+      <h2>Наши машины</h2>
+      <p class="muted section-lead">На фото транспорт службы: фирменный фургон и автомобиль с аппарелью для коляски.</p>
+      <div class="gallery">
+        <img src="img/car-mezhgorod2.jpg" alt="Фирменный фургон Мобильный доктор" />
+        <img src="img/car-tuda.jpg" alt="Фургон с телефоном службы" />
+        <img src="img/progulochnaya.jpg" alt="Автомобиль с аппарелью для коляски" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Как проходит заказ</h2>
+      <p class="muted section-lead">Три коротких шага. Родственнику не нужно разбираться в деталях заранее.</p>
+      <div class="steps">
+        <div class="step"><h3>1. Звонок</h3><p class="muted">Назовите адрес, этаж, есть ли лифт и куда нужно ехать.</p></div>
+        <div class="step"><h3>2. Цена</h3><p class="muted">Диспетчер сразу скажет стоимость поездки.</p></div>
+        <div class="step"><h3>3. Выезд</h3><p class="muted">Бригада поможет переместить человека и довезёт до места.</p></div>
+      </div>
+    </section>
+
+    <section id="ceny">
+      <h2>Цены по направлениям</h2>
+      <div class="prices">
+        <div class="price"><span class="muted">По Таганрогу</span><b>от 1 500 ₽</b></div>
+        <div class="price"><span class="muted">Неклиновский район</span><b>от 3 000 ₽</b></div>
+        <div class="price"><span class="muted">Матвеево-Курганский район</span><b>от 5 000 ₽</b></div>
+        <div class="price"><span class="muted">Ростов-на-Дону</span><b>от 6 000 ₽</b></div>
+      </div>
+      <p class="muted" style="margin-top:14px">За городом от 40 ₽ за километр. Итоговая цена зависит от этажа, лифта и маршрута.</p>
+    </section>
+
+    <section>
+      <h2>Ещё можно заказать</h2>
+      <div class="extras">
+        <div class="extra">
+          <h3>Кислородный концентратор</h3>
+          <p class="muted">Аренда аппарата 10 л/мин. 1 300 ₽ в сутки, минимум 3 суток.</p>
+        </div>
+        <div class="extra">
+          <h3>ЭКГ на дому</h3>
+          <p class="muted">Можно вызвать специалиста домой по тому же телефону.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakty">
+      <div class="contact">
+        <div>
+          <h2>Заказ перевозки</h2>
+          <p class="muted">Таганрог, ул. Фрунзе, 72<br />Ежедневно с 8:00 до последнего заказа<br />Таганрог, Николаевка, Неклиновский и Матвеево-Курганский районы</p>
+        </div>
+        <div>
+          <p><a class="btn" href="tel:+79043432203">8 904 343-22-03</a></p>
+          <p><a href="mailto:mobdok-as@mail.ru">mobdok-as@mail.ru</a></p>
+          <p><a href="https://мобильныйдоктор.рф">www.мобильныйдоктор.рф</a></p>
+          <p class="muted">Медицинскую помощь не оказываем. Если в дороге нужен врач, скажите об этом при заказе.</p>
+        </div>
+        <a href="https://мобильныйдоктор.рф"><img class="qr" src="img/qr.jpg" alt="QR-код сайта мобильныйдоктор.рф" /></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Имеются противопоказания. Необходима консультация специалиста.</footer>
+  <div class="callbar"><a class="btn" href="tel:+79043432203">Позвонить 8 904 343-22-03</a></div>
+</body>
+</html>
