@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мобильный доктор — перевозка лежачих больных в Таганроге</title>
+  <meta name="description" content="Служба перевозки лежачих больных в Таганроге. От кровати до кровати. Звонки с 8:00 до 23:00, возим до последнего клиента. Телефон 8 904 343-22-03." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tatianaanatolievnadta-ops.github.io/mobilnyy-doktor-makety/konkurent.html" />
+  <style>
+    :root {
+      --bg: #0d1620;
+      --panel: #152231;
+      --card: #1b2b3c;
+      --ink: #f5f8fb;
+      --muted: #b7c4d2;
+      --line: rgba(255,255,255,.1);
+      --red: #e31c24;
+      --red-dark: #c4141b;
+      --gold: #f0c36a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1160px, calc(100% - 32px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(13,22,32,.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .bar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo { height: 50px; width: auto; }
+    .brand strong { display: block; font-size: 18px; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+    nav { display: flex; gap: 16px; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    nav a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 50px; padding: 0 22px; border-radius: 999px;
+      background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.28); }
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      align-items: end;
+      background:
+        linear-gradient(90deg, rgba(8,14,22,.92) 0%, rgba(8,14,22,.72) 46%, rgba(8,14,22,.28) 100%),
+        url("img/gen-hero-van.jpg") center/cover no-repeat;
+    }
+    .hero-inner { padding: 72px 0 48px; max-width: 680px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--gold); font-weight: 700; letter-spacing: .04em;
+      font-size: 13px; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(34px, 5.2vw, 58px); line-height: 1.04; margin: 14px 0 16px; }
+    .lead { font-size: 18px; line-height: 1.6; color: #d5deea; }
+    .price-line { margin: 18px 0 0; font-size: 28px; font-weight: 800; }
+    .price-line span { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 18px 0 0; padding: 0; list-style: none; color: #e7eef6; }
+    .checks li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+    .ribbon { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px 0 8px; }
+    .ribbon a, .service, .price, .extra, .equip article, .step, .faq details, .who a {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px; text-decoration: none;
+    }
+    .ribbon a, .price, .extra, .step, .equip article { padding: 18px; }
+    .ribbon b, .step h3, .extra h3, .equip h3 { display: block; margin: 0 0 6px; }
+    .muted { color: var(--muted); line-height: 1.5; }
+    section { padding: 28px 0 18px; scroll-margin-top: 92px; }
+    h2 { font-size: 32px; margin: 0 0 8px; }
+    .section-lead { margin: 0 0 18px; max-width: 720px; }
+    .equip-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; align-items: stretch; }
+    .equip-photo { border-radius: 24px; overflow: hidden; min-height: 420px; background: #243244; }
+    .equip-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
+    .equip-list { display: grid; gap: 10px; }
+    .who, .services, .steps, .prices, .extras, .gallery { display: grid; gap: 12px; }
+    .who { grid-template-columns: 1fr 1fr; }
+    .who a { padding: 16px 18px; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .service { display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 10px; }
+    .service:hover, .price:hover, .ribbon a:hover, .who a:hover, .extra:hover { border-color: rgba(227,28,36,.55); }
+    .service img { width: 92px; height: 92px; object-fit: cover; border-radius: 16px; }
+    .service h3 { margin: 0 0 4px; font-size: 18px; }
+    .service p { margin: 0; }
+    .tag { display: inline-block; margin-top: 8px; background: rgba(227,28,36,.16); color: #ffb3b6; border-radius: 999px; padding: 6px 10px; font-weight: 700; font-size: 13px; }
+    .gallery { grid-template-columns: 1.2fr .8fr .8fr; }
+    .gallery img { width: 100%; height: 230px; object-fit: cover; border-radius: 22px; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .step b { color: var(--gold); font-size: 13px; letter-spacing: .08em; }
+    .prices { grid-template-columns: repeat(4, 1fr); }
+    .extras { grid-template-columns: 1fr 1fr; }
+    .price b { display: block; font-size: 28px; margin-top: 8px; }
+    .faq { display: grid; gap: 10px; }
+    .faq details { padding: 0; overflow: hidden; }
+    .faq summary {
+      cursor: pointer; font-weight: 700; list-style: none;
+      padding: 16px 18px; background: #24384d;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "▾"; float: right; color: var(--gold); }
+    .faq details[open] summary::after { content: "▴"; }
+    .faq p { margin: 0; padding: 0 18px 16px; }
+    .contact {
+      display: grid; grid-template-columns: 1.15fr .75fr .4fr; gap: 18px; align-items: center;
+      background: linear-gradient(135deg, #1b3148, #122033);
+      border: 1px solid var(--line); border-radius: 28px; padding: 28px;
+    }
+    .qr { width: 132px; height: 132px; background: #fff; border-radius: 18px; padding: 8px; justify-self: end; }
+    footer { padding: 18px 0 100px; color: var(--muted); font-size: 14px; }
+    .made { display: block; margin-top: 8px; font-size: 11px; line-height: 1.3; opacity: .72; color: inherit; text-decoration: none; }
+    .made:hover { text-decoration: underline; }
+    .callbar { display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30; }
+    .callbar a { width: 100%; }
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero { min-height: 0; background:
+        linear-gradient(180deg, rgba(8,14,22,.55), rgba(8,14,22,.92)),
+        url("img/gen-hero-van.jpg") center/cover no-repeat; }
+      .hero-inner { padding: 36px 0 28px; }
+      .ribbon, .who, .steps, .prices, .extras, .gallery, .contact, .services, .equip-grid { grid-template-columns: 1fr; }
+      .equip-photo, .equip-photo img { min-height: 240px; }
+      .service { grid-template-columns: 76px 1fr; }
+      .service img { width: 76px; height: 76px; }
+      .gallery img { height: 200px; }
+      .qr { justify-self: start; }
+      .callbar { display: block; }
+      .faq details { scroll-margin-bottom: 96px; }
+      .bar .btn { display: none; }
+      .brand small { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">
+        <img class="logo" src="img/logo-clean.png" alt="Мобильный доктор" />
+        <span>
+          <strong>Мобильный доктор</strong>
+          <small>служба перевозки лежачих больных</small>
+        </span>
+      </a>
+      <nav>
+        <a href="#salon">Салон</a>
+        <a href="#uslugi">Услуги</a>
+        <a href="#poryadok">Порядок</a>
+        <a href="#ceny">Цены</a>
+        <a href="#voprosy">Вопросы</a>
+        <a href="#kontakty">Контакты</a>
+      </nav>
+      <a class="btn" href="tel:+79043432203">Позвонить</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="kicker">Таганрог · звонки с 8:00 до 23:00</div>
+      <h1>Перевозка лежачих больных — бережно, от кровати до кровати</h1>
+      <p class="lead">Подадим оборудованный автомобиль. Поможем переложить, спустить и довезти пациента. Возим до последнего клиента.</p>
+      <p class="price-line">от 1 500 ₽<span>Поездка по Таганрогу. Диспетчер сразу скажет точную стоимость.</span></p>
+      <div class="actions">
+        <a class="btn" href="tel:+79043432203">Позвонить сейчас</a>
+        <a class="btn ghost" href="#ceny">Посмотреть цены</a>
+      </div>
+      <ul class="checks">
+        <li>Подача в течение часа</li>
+        <li>От кровати до кровати</li>
+        <li>Час ожидания бесплатно</li>
+      </ul>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="ribbon">
+      <a href="tel:+79043432203"><b>8 904 343-22-03</b><span class="muted">Телефон и MAX. Назовите адрес, этаж и куда ехать.</span></a>
+      <a href="#salon"><b>Своя машина</b><span class="muted">Фирменный фургон службы и салон с носилками.</span></a>
+      <a href="#ceny"><b>До 200 км</b><span class="muted">Таганрог, районы области и Ростов-на-Дону.</span></a>
+      <a href="#kontakty"><b>До последнего клиента</b><span class="muted">Звонки с 8:00 до 23:00. Возим, пока есть заказ.</span></a>
+    </div>
+
+    <section id="salon">
+      <h2>Не просто машина, а подготовленный санитарный транспорт</h2>
+      <p class="muted section-lead">На фото салон службы. Показываем то, что видно на своих снимках: носилки, места в салоне и оборудование.</p>
+      <div class="equip-grid">
+        <div class="equip-photo">
+          <img src="img/car-odna.jpg" alt="Салон санитарного автомобиля с носилками" />
+        </div>
+        <div class="equip-list">
+          <article class="equip">
+            <h3>Носилки</h3>
+            <p class="muted">Для бережной перевозки лежачего пассажира.</p>
+          </article>
+          <article class="equip">
+            <h3>Места в салоне</h3>
+            <p class="muted">В салоне есть сиденья рядом с носилками.</p>
+          </article>
+          <article class="equip">
+            <h3>Оборудование в салоне</h3>
+            <p class="muted">На фото видно медицинское оборудование и кислородный блок.</p>
+          </article>
+          <article class="equip">
+            <h3>Каталка и аппарель</h3>
+            <p class="muted">Каталка для перемещения и автомобиль с аппарелью для коляски.</p>
+          </article>
+        </div>
+      </div>
+      <div class="gallery" style="margin-top:12px">
+        <img src="img/spusk.jpg" alt="Каталка у санитарного автомобиля" />
+        <img src="img/car-oborud.jpg" alt="Оборудование в салоне" />
+        <img src="img/progulochnaya.jpg" alt="Автомобиль с аппарелью для коляски" />
+      </div>
+    </section>
+
+    <section>
+      <h2>Кого перевозим</h2>
+      <p class="muted section-lead">Нажмите на карточку и позвоните: диспетчер подскажет машину и цену.</p>
+      <div class="who">
+        <a href="tel:+79043432203">Лежачих больных</a>
+        <a href="tel:+79043432203">Маломобильных пациентов</a>
+        <a href="tel:+79043432203">Людей после операций и травм</a>
+        <a href="tel:+79043432203">Пациентов на обследование и лечение</a>
+        <a href="tel:+79043432203">Из дома в больницу и обратно</a>
+        <a href="tel:+79043432203">Между медицинскими учреждениями</a>
+        <a href="tel:+79043432203">Пациентов с критически высокой массой тела</a>
+        <a href="tel:+79043432203">В диспансер, наркоотделение и психиатрическую больницу</a>
+      </div>
+    </section>
+
+    <section id="uslugi">
+      <h2>Услуги</h2>
+      <p class="muted section-lead">Карточка услуги сразу открывает звонок. Цены — как на сайте и визитках службы.</p>
+      <div class="services">
+        <a class="service" href="tel:+79043432203">
+          <img src="img/spusk.jpg" alt="Каталка у санитарного автомобиля" />
+          <div>
+            <h3>Госпитализация и выписка</h3>
+            <p class="muted">От кровати до кровати, с подъёмом на этаж. Жителей районов возим в больницы Таганрога.</p>
+            <span class="tag">от 2 500 ₽</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/car-odna.jpg" alt="Салон санитарного автомобиля" />
+          <div>
+            <h3>МРТ, КТ, рентген, УЗИ, анализы, ЭЭГ</h3>
+            <p class="muted">Довезём на обследование и вернём домой. Полное сопровождение.</p>
+            <span class="tag">от 3 500 ₽</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/car-invalid.jpg" alt="Погрузка коляски в автомобиль службы" />
+          <div>
+            <h3>Коляска и медицинское такси</h3>
+            <p class="muted">Автомобиль с аппарелью для инвалидов-колясочников.</p>
+            <span class="tag">от 2 500 ₽</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/car-tuda.jpg" alt="Фирменный фургон службы" />
+          <div>
+            <h3>Межгород</h3>
+            <p class="muted">Ростов-на-Дону, районы области и любой город России.</p>
+            <span class="tag">от 3 000 ₽</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/soprovozhdenie.jpg" alt="Сотрудник службы у автомобиля" />
+          <div>
+            <h3>Вокзал, аэропорт, пансионат</h3>
+            <p class="muted">Отвезём на ЖД вокзал, в аэропорт и в пансионат.</p>
+            <span class="tag">от 6 000 ₽</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/car-oborud.jpg" alt="Оборудование в салоне автомобиля" />
+          <div>
+            <h3>Полное сопровождение</h3>
+            <p class="muted">На УЗИ, МРТ, КТ, рентген и ЭЭГ. Терапевт, хирург, травматолог.</p>
+            <span class="tag">по запросу</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/gen-hero-van.jpg" alt="Фирменный автомобиль Мобильный доктор" />
+          <div>
+            <h3>Диспансер и психиатрическая больница</h3>
+            <p class="muted">Бережно довезём пациента в диспансер или психиатрическую больницу.</p>
+            <span class="tag">по запросу</span>
+          </div>
+        </a>
+        <a class="service" href="tel:+79043432203">
+          <img src="img/spusk.jpg" alt="Каталка у санитарного автомобиля" />
+          <div>
+            <h3>Наркоотделение и высокая масса тела</h3>
+            <p class="muted">Госпитализация в наркоотделение. Перевозим пациентов с критически высокой массой тела.</p>
+            <span class="tag">по запросу</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="mashiny">
+      <h2>Наши машины</h2>
+      <p class="muted section-lead">Фирменный фургон службы и автомобиль с аппарелью для коляски.</p>
+      <div class="gallery">
+        <img src="img/gen-hero-van.jpg" alt="Фирменный фургон Мобильный доктор" />
+        <img src="img/car-tuda.jpg" alt="Фургон с телефоном службы" />
+        <img src="img/progulochnaya.jpg" alt="Автомобиль с аппарелью для коляски" />
+      </div>
+    </section>
+
+    <section id="poryadok">
+      <h2>Понятный порядок перевозки</h2>
+      <p class="muted section-lead">От звонка до нужной точки. Цену вы узнаете сразу, до выезда машины.</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Звонок</h3><p class="muted">С 8:00 до 23:00 назовите адрес, этаж, лифт и куда нужно ехать.</p></div>
+        <div class="step"><b>02</b><h3>Цена</h3><p class="muted">Диспетчер сразу скажет стоимость поездки.</p></div>
+        <div class="step"><b>03</b><h3>Подача машины</h3><p class="muted">По Таганрогу приезжаем в течение часа.</p></div>
+        <div class="step"><b>04</b><h3>Помогаем с посадкой</h3><p class="muted">Перекладываем, спускаем и размещаем пассажира.</p></div>
+        <div class="step"><b>05</b><h3>Везём по маршруту</h3><p class="muted">До больницы, дома, вокзала, диспансера или психиатрической больницы.</p></div>
+        <div class="step"><b>06</b><h3>До места</h3><p class="muted">Довозим от кровати до кровати. Час ожидания бесплатно при поездке туда и обратно.</p></div>
+      </div>
+    </section>
+
+    <section id="ceny">
+      <h2>Цены по направлениям</h2>
+      <div class="prices">
+        <a class="price" href="tel:+79043432203"><span class="muted">По Таганрогу</span><b>от 1 500 ₽</b></a>
+        <a class="price" href="tel:+79043432203"><span class="muted">Неклиновский район</span><b>от 3 000 ₽</b></a>
+        <a class="price" href="tel:+79043432203"><span class="muted">Матвеево-Курганский район</span><b>от 5 000 ₽</b></a>
+        <a class="price" href="tel:+79043432203"><span class="muted">Ростов-на-Дону</span><b>от 6 000 ₽</b></a>
+      </div>
+      <p class="muted" style="margin-top:14px">За городом от 40 ₽ за километр. Итоговая цена зависит от этажа, лифта и маршрута.</p>
+    </section>
+
+    <section>
+      <h2>Ещё можно заказать</h2>
+      <div class="extras">
+        <a class="extra" href="tel:+79043432203"><h3>Кислородный концентратор</h3><p class="muted">Аренда аппарата 10 л/мин. 1 300 ₽ в сутки, минимум 3 суток.</p></a>
+        <a class="extra" href="tel:+79043432203"><h3>ЭКГ на дому</h3><p class="muted">С расшифровкой на месте.</p></a>
+        <a class="extra" href="tel:+79043432203"><h3>Капельницы и катетер</h3><p class="muted">Капельницы, катетеризация и замена катетера.</p></a>
+        <a class="extra" href="tel:+79043432203"><h3>Перевязки на дому</h3><p class="muted">Перевязки и обработка послеоперационных ран у клиента дома.</p></a>
+        <a class="extra" href="tel:+79043432203"><h3>Снятие алкогольной интоксикации</h3><p class="muted">Можно вызвать помощь по тому же телефону.</p></a>
+        <a class="extra" href="tel:+79043432203"><h3>Бесплатная консультация</h3><p class="muted">Позвоните или напишите в MAX: 8 904 343-22-03.</p></a>
+      </div>
+    </section>
+
+    <section id="voprosy">
+      <h2>Ответы на частые вопросы</h2>
+      <div class="faq">
+        <details open>
+          <summary>Как вы перевозите лежачих больных?</summary>
+          <p class="muted">От кровати до кровати, с подъёмом на этаж. Помогаем переложить, спустить и разместить пассажира в машине.</p>
+        </details>
+        <details>
+          <summary>Когда можно позвонить?</summary>
+          <p class="muted">Приём звонков ежедневно с 8:00 до 23:00. Возим до последнего клиента.</p>
+        </details>
+        <details>
+          <summary>Сколько стоит поездка по городу?</summary>
+          <p class="muted">По Таганрогу от 1 500 ₽. Точную сумму диспетчер скажет сразу, если назвать этаж, лифт и маршрут.</p>
+        </details>
+        <details>
+          <summary>Возите в диспансер и психиатрическую больницу?</summary>
+          <p class="muted">Да. Также возим в наркоотделение. Позвоните и назовите адрес и состояние человека.</p>
+        </details>
+        <details>
+          <summary>Есть ли ожидание?</summary>
+          <p class="muted">Час ожидания бесплатно, если поездка туда и обратно.</p>
+        </details>
+        <details>
+          <summary>Если в дороге нужен врач?</summary>
+          <p class="muted">Скажите об этом при заказе.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="kontakty">
+      <div class="contact">
+        <div>
+          <h2>Заказ перевозки</h2>
+          <p class="muted">Таганрог, ул. Фрунзе, 72<br />Приём звонков ежедневно с 8:00 до 23:00<br />Возим до последнего клиента<br />Таганрог, Николаевка, Неклиновский и Матвеево-Курганский районы</p>
+        </div>
+        <div>
+          <p><a class="btn" href="tel:+79043432203">8 904 343-22-03</a></p>
+          <p class="muted">Телефон и MAX</p>
+          <p><a href="mailto:mobdok-as@mail.ru">mobdok-as@mail.ru</a></p>
+          <p><a href="https://мобильныйдоктор.рф">www.мобильныйдоктор.рф</a></p>
+        </div>
+        <a href="https://мобильныйдоктор.рф"><img class="qr" src="img/qr.jpg" alt="QR-код сайта мобильныйдоктор.рф" /></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">Имеются противопоказания. Необходима консультация специалиста.<nav class="docs" aria-label="Документы">
+    <a href="dokumenty.html">Документы</a>
+    <a href="svedeniya.html">Сведения об исполнителе</a>
+    <a href="oferta.html">Оферта</a>
+    <a href="politika.html">Политика персональных данных</a>
+    <a href="soglasie.html">Согласие</a>
+    <a href="cookie.html">Cookie</a>
+    <a href="soglashenie.html">Соглашение</a>
+  </nav>
+  <p class="cookie-note">На сайте нет формы заявки. Заказ принимается по телефону. Подробности — в документах выше.</p>
+    <a class="made" href="https://tatianaanatolievnadta-ops.github.io/TatianaZhelihovskaya/" target="_blank" rel="noopener">сайт сделала Татьяна Желиховская</a></footer>
+  <div class="callbar"><a class="btn" href="tel:+79043432203">Позвонить 8 904 343-22-03</a></div>
+</body>
+</html>

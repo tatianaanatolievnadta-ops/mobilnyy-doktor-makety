@@ -1,0 +1,10 @@
+.docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.docs a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cookie-note { margin-top: 8px; font-size: 12px; line-height: 1.4; opacity: .86; }
